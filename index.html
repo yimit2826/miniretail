@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#6D28D9">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MiniRetail">
+<title>MiniRetail</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+  html, body { margin: 0; height: 100%; background: #F5F3FF; overflow: hidden; }
+  #app { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; }
+  #muat {
+    position: fixed; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 14px;
+    font: 15px system-ui, sans-serif; color: #4C1D95; background: #F5F3FF;
+  }
+  #muat img { width: 84px; height: 84px; }
+  #bantuan {
+    position: fixed; left: 12px; right: 12px; bottom: 14px; display: none;
+    padding: 10px 12px; border-radius: 10px; background: #1F2937; color: #fff;
+    font: 13px system-ui, sans-serif; text-align: center;
+  }
+  #bantuan a { color: #FDE68A; font-weight: 700; }
+</style>
+</head>
+<body>
+<div id="muat"><img src="icon-192.png" alt=""><div>Membuka MiniRetail…</div></div>
+<iframe id="app" title="MiniRetail" allow="clipboard-write"></iframe>
+<div id="bantuan">Belum terbuka? <a id="langsung" href="#" target="_blank" rel="noopener">Buka langsung &amp; login Google</a>, lalu kembali ke aplikasi ini.</div>
+<script>
+  // ============================================================
+  //  ALAMAT WEB APP MINIRETAIL (Apps Script -> Deploy -> Web app URL)
+  //  Ganti tulisan di antara tanda kutip dengan alamat Anda,
+  //  yang berakhiran /exec
+  // ============================================================
+  var ALAMAT_APP = "https://script.google.com/macros/s/AKfycbwBhCQZs4BV7mX39vh2FzZjLF6v-MnKtyqwUQX0H9mSZzpkQUZ1ZMfCkmlA_pGbQzoaZA/exec";
+
+  var frame = document.getElementById('app');
+  var muat = document.getElementById('muat');
+  var bantuan = document.getElementById('bantuan');
+  document.getElementById('langsung').href = ALAMAT_APP;
+
+  if (ALAMAT_APP.indexOf('https://script.google.com/') !== 0) {
+    muat.innerHTML = '<div style="max-width:300px;text-align:center">Alamat web app belum diisi di file index.html.</div>';
+  } else {
+    frame.src = ALAMAT_APP;
+    frame.addEventListener('load', function () { muat.style.display = 'none'; });
+    // Kalau 12 detik belum tampil (mis. perlu login Google dulu),
+    // beri jalan pintas membuka langsung.
+    setTimeout(function () {
+      bantuan.style.display = 'block';
+      setTimeout(function () { bantuan.style.display = 'none'; }, 15000);
+    }, 12000);
+  }
+
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  }
+</script>
+</body>
+</html>

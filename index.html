@@ -48,14 +48,19 @@
   if (ALAMAT_APP.indexOf('https://script.google.com/') !== 0) {
     muat.innerHTML = '<div style="max-width:300px;text-align:center">Alamat web app belum diisi di file index.html.</div>';
   } else {
+    var sudahTampil = false;
     frame.src = ALAMAT_APP;
-    frame.addEventListener('load', function () { muat.style.display = 'none'; });
-    // Kalau 12 detik belum tampil (mis. perlu login Google dulu),
-    // beri jalan pintas membuka langsung.
+    frame.addEventListener('load', function () {
+      sudahTampil = true;
+      muat.style.display = 'none';
+      bantuan.style.display = 'none';
+    });
+    // Hanya kalau 15 detik BELUM tampil sama sekali (mis. perlu
+    // login Google dulu), beri jalan pintas membuka langsung.
     setTimeout(function () {
+      if (sudahTampil) return;
       bantuan.style.display = 'block';
-      setTimeout(function () { bantuan.style.display = 'none'; }, 15000);
-    }, 12000);
+    }, 15000);
   }
 
   if ('serviceWorker' in navigator) {
